@@ -1,551 +1,383 @@
-"use client";
+import {
+  Brain,
+  Code2,
+  Cpu,
+  Download,
+  Github,
+  Globe,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Rocket,
+} from "lucide-react";
+import CommandPalette from "./components/CommandPalette";
+import CopyEmail from "./components/CopyEmail";
+import Hero from "./components/Hero";
+import {
+  Counter,
+  Reveal,
+  SectionHeading,
+  Stagger,
+  StaggerItem,
+} from "./components/Motion";
+import Navbar from "./components/Navbar";
+import Projects from "./components/Projects";
+import Timeline from "./components/Timeline";
+import {
+  certificates,
+  community,
+  competencies,
+  education,
+  eventsOrganized,
+  leadership,
+  marquee,
+  profile,
+  projects,
+  skillGroups,
+} from "./data";
 
-import { useState } from "react";
+const skillIcons = { code: Code2, brain: Brain, globe: Globe, cpu: Cpu };
 
-const navItems = [
-  "Home",
-  "About",
-  "Skills",
-  "Experience",
-  "Leadership",
-  "Community",
-  "Education",
-  "Contact",
-];
+const languages = skillGroups.find((group) => group.title === "Languages");
 
-const skills = [
-  { name: "C", level: 85 },
-  { name: "C++", level: 82 },
-  { name: "Java", level: 75 },
-  { name: "Python", level: 85 },
-];
-
-const experiences = [
-  {
-    year: "2023 – 2024",
-    title: "Logistics & Event Manager / Junior Academic Content Creator",
-    company: "Phoenix Admission Care",
-    points: [
-      "Managed logistics and event-related activities.",
-      "Contributed as a Junior Academic Content Creator for the Phoenix Admission Book.",
-      "Worked as a social media moderator for NSU and BRAC University admission tests.",
-    ],
-  },
-  {
-    year: "Contractual",
-    title: "Event Manager",
-    company: "Innovate International Limited",
-    points: [
-      "Coordinated event activities.",
-      "Supported operational execution and event logistics.",
-    ],
-  },
-  {
-    year: "Contractual",
-    title: "Event Coordinator",
-    company: "Glovance Group",
-    points: [
-      "Supported event coordination.",
-      "Assisted with on-ground event execution.",
-    ],
-  },
-];
-
-const leadership = [
-  {
-    period: "2025 – 2026",
-    role: "Vice President",
-    organization: "NSU Computer & Engineering Club",
-    items: [
-      "NSU GAMEWAVE 2.0 – National Event",
-      "Cyber Sec Launchpad 2026",
-      "Intra-NSUCEC Chess Tournament 2025",
-      "AI Chatbot Workshop 2025",
-      "Cybernauts 2026 – National Event",
-    ],
-  },
-  {
-    period: "2025 – 2026",
-    role: "Director, Robotics Wing",
-    organization: "NSU Computer & Engineering Club",
-    items: [
-      "NSUCEC Robotics Workshop 2026",
-      "NSUCEC Drone Workshop 2026",
-      "NSUCEC Robotics Workshop 2025",
-      "NSUCEC Mars Rover Workshop 2025",
-    ],
-  },
-  {
-    period: "2024 – 2025",
-    role: "Sub Executive Body, Admin & HR",
-    organization: "NSU Computer & Engineering Club",
-    items: [
-      "NSU TECH FEST 2025 – National Event",
-      "NSU CEC GAMEWAVE 1.0 – Intra Event",
-      "App Development Workshop 2025",
-    ],
-  },
-  {
-    period: "2023 – 2024",
-    role: "In-Charge, Admin & HR",
-    organization: "NSU Computer & Engineering Club",
-    items: ["NSUCEC Robotics Workshop 2024"],
-  },
-  {
-    period: "2021 – 2022",
-    role: "Committee Member",
-    organization: "Volunteer For Bangladesh",
-    items: [],
-  },
-  {
-    period: "2019 – Present",
-    role: "President",
-    organization: "Hrid Organisation",
-    items: [],
-  },
-];
-
-const community = [
-  "Australian Education Expo — 2023",
-  "North South University Convocation — 2023, 2024 & 2025",
-  "North South University Admission Test — 2023, 2024 & 2025",
-  "North South University Fresher Orientation — 2023, 2024 & 2025",
-  "NSU Bit Arena — 2022",
-  "NSU HERC — 2024",
-  "BD Clean Bangladesh",
-  "Volunteer for Bangladesh",
-  "Bangladesh Scouts",
-  "Participated in national Soccer Bot competitions",
+const stats = [
+  { value: projects.length, suffix: "", label: "Projects on GitHub" },
+  { value: eventsOrganized, suffix: "+", label: "Events Organized" },
+  { value: leadership.length, suffix: "", label: "Leadership Roles" },
+  { value: languages?.items.length ?? 0, suffix: "", label: "Languages" },
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({
-      behavior: "smooth",
-    });
-    setMenuOpen(false);
-  };
-
   return (
     <main>
-      {/* Background decoration */}
-      <div className="background-effects">
-        <div className="glow glow-one"></div>
-        <div className="glow glow-two"></div>
-        <div className="glow glow-three"></div>
+      <div className="background-effects" aria-hidden="true">
+        <div className="grid-overlay" />
+        <div className="glow glow-one" />
+        <div className="glow glow-two" />
+        <div className="glow glow-three" />
       </div>
 
-      {/* NAVBAR */}
-      <nav className="navbar">
-        <div className="nav-container">
-          <button className="logo" onClick={() => scrollTo("home")}>
-            MD. Shefatullah Bin Sadik<span></span>
-          </button>
+      <Navbar />
+      <CommandPalette />
 
-          <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-            {navItems.map((item) => (
-              <button
-                key={item}
-                onClick={() => scrollTo(item)}
-                className="nav-link"
-              >
-                {item}
-              </button>
-            ))}
-          </div>
+      <Hero />
 
-          <button
-            className="menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
-          >
-            ☰
-          </button>
+      {/* TECH MARQUEE */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...marquee, ...marquee].map((item, index) => (
+            <span key={index}>
+              {item}
+              <i>✦</i>
+            </span>
+          ))}
         </div>
-      </nav>
-
-      {/* HERO */}
-      <section id="home" className="hero section">
-        <div className="hero-content">
-          <div className="hero-text">
-            <div className="availability">
-              <span className="status-dot"></span>
-              Available for opportunities
-            </div>
-
-            <p className="eyebrow">
-              CSE Undergraduate <span>•</span> Developer{" "}
-              <span>•</span> ML Enthusiast
-            </p>
-
-            <h1>
-              Md. Shefatullah
-              <br />
-              <span>Bin Sadik</span>
-            </h1>
-
-            <p className="hero-description">
-              Computer Science & Engineering undergraduate at North South
-              University with experience in technology, event management,
-              academic content creation, student leadership and community
-              activities.
-            </p>
-
-            <div className="hero-buttons">
-              <button
-                className="primary-button"
-                onClick={() => scrollTo("projects")}
-              >
-                Explore My Journey
-                <span>↗</span>
-              </button>
-
-              <button
-                className="secondary-button"
-                onClick={() => scrollTo("contact")}
-              >
-                Contact Me
-              </button>
-            </div>
-
-            <div className="quick-links">
-              <a href="mailto:shefatullah16@gmail.com">
-                ✉ Email
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/md-shefatullah-bin-sadik-6711ba274?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                target="_blank"
-                rel="noreferrer"
-              >
-                in LinkedIn
-              </a>
-
-              <a href="tel:+8801610460095">☎ Call</a>
-            </div>
-          </div>
-
-          <div className="hero-photo-wrapper">
-            <div className="photo-glow"></div>
-
-            <img
-              src="/profile.jpg"
-              alt="Md. Shefatullah Bin Sadik"
-              className="hero-photo"
-            />
-          </div>
-        </div>
-
-        <div className="scroll-indicator">
-          <span></span>
-          Scroll to explore
-        </div>
-      </section>
+      </div>
 
       {/* ABOUT */}
       <section id="about" className="section">
-        <div className="section-heading">
-          <p className="section-label">01 — ABOUT ME</p>
-          <h2>Turning curiosity into <span>impact.</span></h2>
-        </div>
+        <SectionHeading label="01 — ABOUT ME">
+          Turning curiosity into <span>impact.</span>
+        </SectionHeading>
 
         <div className="about-grid">
-          <div className="about-main glass-card">
+          <Reveal className="about-main-wrap">
+            <div className="about-main glass-card">
             <p>
-              I am an enthusiastic Computer Science & Engineering undergraduate
-              at North South University. I enjoy exploring technology,
-              connecting with people, organizing meaningful activities and
-              transforming ideas into practical outcomes.
+              I am a Computer Science &amp; Engineering undergraduate at North
+              South University. I like taking an idea all the way to something
+              people can use, whether that is a machine-learning model, an LLM
+              chatbot or a booking platform with real users.
             </p>
 
             <p>
-              My experience combines programming, networking, event management,
-              academic content creation, social media moderation and student
-              leadership.
+              Outside the code, I organize national tech events, robotics and
+              drone workshops as Vice President of the NSU Computer &amp;
+              Engineering Club, and I have worked in event management, academic
+              content creation and social media moderation.
             </p>
 
             <div className="stats">
-              <div>
-                <strong>4+</strong>
-                <span>Programming Languages</span>
-              </div>
-
-              <div>
-                <strong>3+</strong>
-                <span>Professional Roles</span>
-              </div>
-
-              <div>
-                <strong>5+</strong>
-                <span>Leadership Roles</span>
-              </div>
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <strong>
+                    <Counter to={stat.value} suffix={stat.suffix} />
+                  </strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
             </div>
-          </div>
-
-          <div className="about-side">
-            <div className="mini-card">
-              <span>🎓</span>
-              <div>
-                <strong>Education</strong>
-                <p>North South University</p>
-              </div>
             </div>
+          </Reveal>
 
-            <div className="mini-card">
-              <span>💻</span>
-              <div>
-                <strong>Technical Focus</strong>
-                <p>C, C++, Java, Python & Networking</p>
-              </div>
-            </div>
-
-            <div className="mini-card">
-              <span>🚀</span>
-              <div>
-                <strong>Leadership</strong>
-                <p>NSU Computer & Engineering Club</p>
-              </div>
-            </div>
-          </div>
+          <Stagger className="about-side">
+            {[
+              {
+                icon: GraduationCap,
+                title: "Education",
+                text: "B.Sc. CSE, North South University",
+              },
+              {
+                icon: Brain,
+                title: "Technical Focus",
+                text: "AI / ML, LLMs & full-stack web",
+              },
+              {
+                icon: Rocket,
+                title: "Leadership",
+                text: "Vice President, NSU Computer & Engineering Club",
+              },
+            ].map((card) => (
+              <StaggerItem key={card.title}>
+                <div className="mini-card glass-card">
+                  <span className="mini-icon">
+                    <card.icon size={22} />
+                  </span>
+                  <div>
+                    <strong>{card.title}</strong>
+                    <p>{card.text}</p>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" className="section">
+        <SectionHeading label="02 — PROJECTS">
+          Things I&apos;ve <span>built.</span>
+        </SectionHeading>
+        <Projects />
       </section>
 
       {/* SKILLS */}
       <section id="skills" className="section">
-        <div className="section-heading">
-          <p className="section-label">02 — SKILLS</p>
-          <h2>Tools I use to <span>build.</span></h2>
-        </div>
+        <SectionHeading label="03 — SKILLS">
+          Tools I use to <span>build.</span>
+        </SectionHeading>
 
-        <div className="skills-grid">
-          <div className="glass-card programming-card">
-            <p className="card-label">PROGRAMMING</p>
-
-            {skills.map((skill) => (
-              <div className="skill-row" key={skill.name}>
-                <div className="skill-title">
-                  <span>{skill.name}</span>
-                  <span>{skill.level}%</span>
+        <Stagger className="skills-grid">
+          {skillGroups.map((group) => {
+            const Icon = skillIcons[group.icon];
+            return (
+              <StaggerItem key={group.title}>
+                <div className="glass-card skill-card">
+                  <p className="card-label">
+                    <Icon size={14} /> {group.title.toUpperCase()}
+                  </p>
+                  <ul className="chip-list">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
+              </StaggerItem>
+            );
+          })}
 
-                <div className="skill-bar">
-                  <div style={{ width: `${skill.level}%` }}></div>
+          <StaggerItem>
+            <div className="glass-card skill-card">
+              <p className="card-label">NETWORKING CERTIFICATIONS</p>
+              {certificates.map((certificate, index) => (
+                <div className="certificate" key={certificate.title}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{certificate.title}</h3>
+                    <p>{certificate.issuer}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="glass-card">
-            <p className="card-label">NETWORKING</p>
-
-            <div className="certificate">
-              <span>01</span>
-              <div>
-                <h3>CCNA: Introduction to Networks</h3>
-                <p>Cisco Networking Academy</p>
-              </div>
+              ))}
             </div>
+          </StaggerItem>
 
-            <div className="certificate">
-              <span>02</span>
-              <div>
-                <h3>CCNA: Switching, Routing and Wireless Essentials</h3>
-                <p>Cisco Networking Academy</p>
-              </div>
+          <StaggerItem>
+            <div className="glass-card skill-card">
+              <p className="card-label">CORE COMPETENCIES</p>
+              <ul className="chip-list">
+                {competencies.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          <div className="glass-card competencies">
-            <p className="card-label">CORE COMPETENCIES</p>
-
-            {[
-              "Critical Thinking",
-              "Teamwork",
-              "Communication",
-              "Project Management",
-              "Event Planning",
-              "Decision Making",
-            ].map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
       </section>
 
       {/* EXPERIENCE */}
       <section id="experience" className="section">
-        <div className="section-heading">
-          <p className="section-label">03 — EXPERIENCE</p>
-          <h2>Where I've <span>worked.</span></h2>
-        </div>
-
-        <div className="timeline">
-          {experiences.map((experience, index) => (
-            <article className="timeline-item" key={index}>
-              <div className="timeline-marker"></div>
-
-              <div className="timeline-content glass-card">
-                <div className="timeline-date">{experience.year}</div>
-
-                <h3>{experience.title}</h3>
-                <h4>{experience.company}</h4>
-
-                <ul>
-                  {experience.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
+        <SectionHeading label="04 — EXPERIENCE">
+          Where I&apos;ve <span>worked.</span>
+        </SectionHeading>
+        <Timeline />
       </section>
 
       {/* LEADERSHIP */}
       <section id="leadership" className="section">
-        <div className="section-heading">
-          <p className="section-label">04 — LEADERSHIP</p>
-          <h2>Leading, organizing & <span>creating.</span></h2>
-        </div>
+        <SectionHeading label="05 — LEADERSHIP">
+          Leading, organizing &amp; <span>creating.</span>
+        </SectionHeading>
 
-        <div className="leadership-grid">
+        <Stagger className="leadership-grid">
           {leadership.map((item, index) => (
-            <article className="leadership-card glass-card" key={index}>
-              <div className="leadership-top">
-                <span className="period">{item.period}</span>
-                <span className="number">0{index + 1}</span>
-              </div>
+            <StaggerItem key={`${item.role}-${item.organization}`}>
+              <article className="leadership-card glass-card">
+                <div className="leadership-top">
+                  <span className="period">{item.period}</span>
+                  <span className="number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
 
-              <h3>{item.role}</h3>
-              <p className="organization">{item.organization}</p>
+                <h3>{item.role}</h3>
+                <p className="organization">{item.organization}</p>
 
-              {item.items.length > 0 && (
-                <ul>
-                  {item.items.map((event) => (
-                    <li key={event}>{event}</li>
-                  ))}
-                </ul>
-              )}
-            </article>
+                {item.items.length > 0 && (
+                  <ul>
+                    {item.items.map((event) => (
+                      <li key={event}>{event}</li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* COMMUNITY */}
       <section id="community" className="section">
-        <div className="section-heading">
-          <p className="section-label">05 — COMMUNITY</p>
-          <h2>Beyond the <span>classroom.</span></h2>
-        </div>
+        <SectionHeading label="06 — COMMUNITY">
+          Beyond the <span>classroom.</span>
+        </SectionHeading>
 
-        <div className="community-grid">
+        <Stagger className="community-grid">
           {community.map((item, index) => (
-            <div className="community-item glass-card" key={item}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <p>{item}</p>
-            </div>
+            <StaggerItem key={item}>
+              <div className="community-item glass-card">
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <p>{item}</p>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* EDUCATION */}
       <section id="education" className="section">
-        <div className="section-heading">
-          <p className="section-label">06 — EDUCATION</p>
-          <h2>My academic <span>journey.</span></h2>
-        </div>
+        <SectionHeading label="07 — EDUCATION">
+          My academic <span>journey.</span>
+        </SectionHeading>
 
-        <div className="education-grid">
-          <div className="education-card glass-card featured">
-            <span className="education-year">CURRENT</span>
-            <h3>B.Sc. in Computer Science & Engineering</h3>
-            <h4>North South University, Dhaka</h4>
-            <p>Major: Computer Science & Engineering</p>
-            <strong>10th Semester</strong>
-          </div>
-
-          <div className="education-card glass-card">
-            <span className="education-year">2020</span>
-            <h3>Higher Secondary Certificate</h3>
-            <h4>Khulna Public College, Khulna</h4>
-            <strong>GPA 5.00</strong>
-          </div>
-
-          <div className="education-card glass-card">
-            <span className="education-year">2018</span>
-            <h3>Secondary School Certificate</h3>
-            <h4>Govt. Laboratory High School, Khulna</h4>
-            <strong>GPA 5.00</strong>
-          </div>
-        </div>
+        <Stagger className="education-grid">
+          {education.map((item) => (
+            <StaggerItem key={item.degree}>
+              <div
+                className={`education-card glass-card ${
+                  item.featured ? "featured" : ""
+                }`}
+              >
+                <span className="education-year">{item.year}</span>
+                <h3>{item.degree}</h3>
+                <h4>{item.school}</h4>
+                {item.note && <p>{item.note}</p>}
+                <strong>{item.result}</strong>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </section>
 
       {/* CONTACT */}
       <section id="contact" className="section contact-section">
-        <div className="contact-box">
+        <Reveal className="contact-box">
           <div>
-            <p className="section-label">07 — CONTACT</p>
+            <p className="section-label">08 — CONTACT</p>
 
             <h2>
-              Let's build something
+              Let&apos;s build something
               <br />
               <span>meaningful.</span>
             </h2>
 
             <p className="contact-description">
-              Whether it is technology, event management, collaboration or a
-              new opportunity, feel free to reach out.
+              Whether it is an AI project, a web app, an event or a new
+              opportunity, feel free to reach out.
             </p>
+
+            <a href={profile.cv} download className="download-button">
+              <Download size={16} /> Download My CV
+            </a>
           </div>
 
           <div className="contact-details">
-            <a href="mailto:shefatullah16@gmail.com">
-              <span>EMAIL</span>
-              shefatullah16@gmail.com
+            <div className="contact-row">
+              <a href={`mailto:${profile.email}`}>
+                <span>
+                  <Mail size={12} /> EMAIL
+                </span>
+                {profile.email}
+              </a>
+              <CopyEmail email={profile.email} />
+            </div>
+
+            <a href={`tel:${profile.phone}`}>
+              <span>
+                <Phone size={12} /> PHONE
+              </span>
+              {profile.phoneDisplay}
             </a>
 
-            <a href="tel:+8801610460095">
-              <span>PHONE</span>
-              01610460095
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              <span>
+                <Github size={12} /> GITHUB
+              </span>
+              github.com/{profile.githubHandle} ↗
             </a>
 
-            <a
-              href="https://www.linkedin.com/in/md-shefatullah-bin-sadik-6711ba274?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>LINKEDIN</span>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              <span>
+                <Linkedin size={12} /> LINKEDIN
+              </span>
               View LinkedIn Profile ↗
             </a>
 
             <p>
-              <span>LOCATION</span>
-              Bashundhara Residential Area, Dhaka
+              <span>
+                <MapPin size={12} /> LOCATION
+              </span>
+              {profile.location}
             </p>
           </div>
-        </div>
-
-        <div className="cv-download">
-          <a
-            href="/Md-Shefatullah-Bin-Sadik-CV.pdf"
-            download
-            className="download-button"
-          >
-            ↓ Download My CV
-          </a>
-        </div>
+        </Reveal>
       </section>
 
       {/* FOOTER */}
       <footer>
         <div>
-          <strong>Md. Shefatullah Bin Sadik<span>.</span></strong>
-          <p>Md. Shefatullah Bin Sadik</p>
+          <strong>
+            Shefatullah<span>.</span>
+          </strong>
+          <p>
+            © {new Date().getFullYear()} {profile.name}. Built with Next.js
+            &amp; Framer Motion.
+          </p>
         </div>
 
-        <p>© {new Date().getFullYear()} — Built with Next.js</p>
+        <div className="footer-links">
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <Github size={18} />
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <Linkedin size={18} />
+          </a>
+          <a href={`mailto:${profile.email}`} aria-label="Email">
+            <Mail size={18} />
+          </a>
+        </div>
       </footer>
     </main>
   );

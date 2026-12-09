@@ -1,6 +1,17 @@
 # Md. Shefatullah Bin Sadik — Personal Portfolio
 
-A modern portfolio built with Next.js, TypeScript, Framer Motion and Lucide React.
+A single-page portfolio built with Next.js 14 (App Router), TypeScript, Framer Motion and Lucide icons.
+
+Live: https://shefatullah-portfolio.vercel.app
+
+## Features
+
+- Projects section with category filters, animated re-layout and 3D tilt cards
+- Command menu: press `Ctrl + K` (or `⌘ K`) to jump to a section, open a project, copy the email or download the CV
+- Animated hero: letter-by-letter name reveal, rotating roles, tilting photo with a spinning gradient ring
+- Scroll-triggered reveals, counting stats and a self-drawing experience timeline
+- Scroll progress bar, active-section navbar highlight, pointer spotlight on cards, back-to-top button
+- Respects the visitor's "reduce motion" setting
 
 ## Run locally
 
@@ -14,6 +25,7 @@ Open http://localhost:3000
 ## Build
 
 ```bash
+npm run lint
 npm run build
 npm start
 ```
@@ -22,14 +34,11 @@ npm start
 
 Push the project to GitHub and import the repository into Vercel.
 
-## Personalization
+## Editing content
 
-- Replace the `SBS` avatar in `app/page.tsx` with a real profile image if desired.
-- Add a real CV PDF under `public/` and connect it to a Resume button.
-- Replace the LinkedIn short link with your preferred permanent LinkedIn URL.
-- Add GitHub/project repository URLs to the project cards.
-- Add additional certificates and achievements as they become available.
+All text lives in [`app/data.ts`](app/data.ts): profile links, projects, skills, experience, leadership, community and education. Components in `app/components/` only handle layout and animation.
 
-## Source
-
-The content was structured from the uploaded CV and prior project information supplied in the conversation.
+- **Add a project:** append an entry to `projects` with a `categories` value of `ai`, `web` or `systems`.
+- **Change the CV:** replace `public/Md-Shefatullah-Bin-Sadik-CV.pdf`.
+- **Change the photo:** replace `public/profile.jpg` and update the `width`/`height` in `app/components/Hero.tsx` if the size differs.
+- **Change the site URL:** edit `SITE_URL` in `app/data.ts`; the sitemap, robots file and metadata use it.

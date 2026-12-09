@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "./data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://shefatullah-portfolio.vercel.app/",
+      url: `${SITE_URL}/`,
       lastModified: new Date(),
     },
   ];
