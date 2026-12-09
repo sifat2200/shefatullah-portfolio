@@ -640,49 +640,6 @@ footer strong span {
   }
 }
 
-.floating-card {
-  position: absolute;
-  z-index: 4;
-  padding: 14px 17px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: rgba(15, 15, 20, 0.82);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  animation: cardFloat 4s ease-in-out infinite;
-}
-
-.floating-card strong {
-  font-size: 14px;
-}
-
-.floating-card span {
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.card-one {
-  top: 90px;
-  left: 0;
-}
-
-.card-two {
-  bottom: 90px;
-  right: 0;
-  animation-delay: -2s;
-}
-
-/* `translate` (not `transform`) so it does not fight Framer Motion. */
-@keyframes cardFloat {
-  50% {
-    translate: 0 -8px;
-  }
-}
-
 .scroll-indicator {
   position: absolute;
   bottom: 35px;
@@ -1810,17 +1767,6 @@ footer p {
     width: min(80%, 280px);
   }
 
-  /* Keep both badges over the jacket, clear of the face. */
-  .card-one {
-    top: auto;
-    left: 0;
-    bottom: 110px;
-  }
-
-  .card-two {
-    right: 0;
-    bottom: 35px;
-  }
 
   .projects-grid,
   .skills-grid,

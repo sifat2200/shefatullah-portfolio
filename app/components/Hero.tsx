@@ -10,7 +10,7 @@ import {
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState, type MouseEvent } from "react";
-import { eventsOrganized, profile, projects } from "../data";
+import { profile } from "../data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -120,28 +120,6 @@ function TiltPhoto() {
           sizes="(max-width: 650px) 80vw, 420px"
           className="hero-photo"
         />
-      </motion.div>
-
-      <motion.div
-        className="floating-card card-one"
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1, duration: 0.6 }}
-      >
-        <strong>Vice President</strong>
-        <span>NSU Computer &amp; Engineering Club</span>
-      </motion.div>
-
-      <motion.div
-        className="floating-card card-two"
-        initial={{ opacity: 0, x: 30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-      >
-        <strong>
-          {projects.length} projects · {eventsOrganized} events
-        </strong>
-        <span>built &amp; organized</span>
       </motion.div>
     </motion.div>
   );
