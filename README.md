@@ -103,6 +103,10 @@ The site runs at `http://localhost:3000`.
 | `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 
+## License
+
+The source code is released under the [MIT License](LICENSE). The photo, CV and personal content are not covered by it; see the LICENSE file.
+
 ## Contact
 
 - **Email:** [shefatullah16@gmail.com](mailto:shefatullah16@gmail.com)
