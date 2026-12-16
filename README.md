@@ -105,7 +105,7 @@ The site runs at `http://localhost:3000`.
 
 ## License
 
-The source code is released under the [MIT License](LICENSE). The photo, CV and personal content are not covered by it; see the LICENSE file.
+The source code is released under the [MIT License](LICENSE). The photo, CV and personal content are not covered by it; see the NOTICE file.
 
 ## Contact
 
